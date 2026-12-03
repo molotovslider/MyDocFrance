@@ -58,6 +58,9 @@
     if (enAttente) return;
     enAttente = true;
     requestAnimationFrame(passer);
+    // Filet : si le navigateur ne dessine pas d'image (page en arrière-plan, aperçu), la passe
+    // a lieu quand même : rien ne reste caché.
+    setTimeout(() => { if (enAttente) passer(); }, 250);
   };
 
   /* ---------- 02. Menu mobile, année du pied de page ---------- */
