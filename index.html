@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MyDoc France – Préparez votre consultation, votre médecin décide</title>
-  <meta name="description" content="MyDoc prépare votre consultation : une intelligence artificielle vous pose les bonnes questions, votre médecin reçoit un dossier clair, décide et vous répond. Rendez-vous, ordonnances signées et coffre-fort santé.">
+  <meta name="description" content="MyDoc prépare votre consultation : une intelligence artificielle vous pose les bonnes questions, votre médecin reçoit un dossier clair, décide et vous répond. Rendez-vous et coffre-fort santé.">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://mydocfrance.com/">
-  <meta name="theme-color" content="#050b1a">
+  <meta name="theme-color" content="#05080f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MyDoc France">
   <meta property="og:url" content="https://mydocfrance.com/">
@@ -42,7 +43,7 @@
   <div class="site-announce" data-cms-announce hidden><div class="wrap"><span class="announce-text"></span> <a class="announce-link" hidden></a></div></div>
 
   <main id="contenu">
-    <!-- Accueil -->
+    <!-- Accueil : toile animée (sol en perspective), texte, démonstration -->
     <section class="hero" data-cms-section="hero">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -55,31 +56,36 @@
             <a class="btn btn-light" href="https://app.mydocfrance.com/app/?espace=patient" data-cms="hero.4">Je suis patient</a>
             <a class="btn btn-ghost" href="https://app.mydocfrance.com/app/?espace=medecin" data-cms="hero.5">Je suis médecin</a>
           </div>
-          <p class="hero-note"><span class="urgent" data-cms="hero.6">Urgence : appelez le <strong>15</strong> ou le <strong>112</strong>. MyDoc ne remplace pas les services d'urgence.</span></p>
+          <p class="hero-note"><span class="urgent" data-cms="hero.6">Version de test, gratuite&nbsp;: n'y entrez aucune vraie donnée de santé. Urgence&nbsp;: appelez le <strong>15</strong> ou le <strong>112</strong>. MyDoc ne remplace pas les services d'urgence.</span></p>
         </div>
 
-        <div class="phone" aria-hidden="true">
+        <!-- Démonstration : la conversation s'écrit seule, le compte-rendu s'assemble en hologramme -->
+        <div class="demo" aria-hidden="true">
+          <span class="tag demo-tag">SYS.01 · ANAMNÈSE</span>
           <div class="device">
             <div class="screen">
               <div class="screen-head"><small>Consultation</small><strong>Assistant MyDoc</strong><span class="live">IA</span></div>
               <div class="chat" id="demo-chat">
-                <div class="bubble ai">Bonjour, qu'est-ce qui vous amène aujourd'hui ?</div>
-                <div class="bubble me" data-line="1">J'ai mal à la gorge depuis 3 jours.</div>
-                <div class="bubble ai">Avez-vous de la fièvre ? Si oui, combien ?</div>
+                <div class="bubble ai">Bonjour, qu'est-ce qui vous amène aujourd'hui&nbsp;?</div>
+                <div class="bubble me" data-line="1">J'ai mal à la gorge depuis 3&nbsp;jours.</div>
+                <div class="bubble ai">Avez-vous de la fièvre&nbsp;? Si oui, combien&nbsp;?</div>
                 <div class="bubble me" data-line="2">38,5 hier soir.</div>
-                <div class="bubble ai">Avez-vous du mal à avaler votre salive ?</div>
+                <div class="bubble ai">Avez-vous du mal à avaler votre salive&nbsp;?</div>
                 <div class="bubble me" data-line="3">Non, ça va.</div>
-                <div class="typing"><span></span><span></span><span></span></div>
               </div>
-              <div class="screen-foot" id="demo-foot">✓ Dossier envoyé au Dr Martin</div>
+              <div class="screen-bottom">
+                <div class="composer"><span class="composer-text" id="demo-saisie"></span><i class="caret"></i><b class="send"></b></div>
+                <div class="screen-foot" id="demo-foot">✓ Dossier envoyé au Dr Martin</div>
+              </div>
             </div>
           </div>
+          <i class="beam"></i>
           <div class="dossier" id="demo-dossier">
             <div class="dossier-head"><span class="pulse-dot"></span>Compte-rendu pour le médecin</div>
-            <div class="dossier-line" data-line="1"><b>Motif</b>Mal de gorge depuis 3 jours</div>
-            <div class="dossier-line" data-line="2"><b>Fièvre</b>38,5 °C la veille au soir</div>
-            <div class="dossier-line" data-line="3"><b>Signe d'alerte</b>Aucun : avale sa salive</div>
-            <div class="dossier-line" data-line="4"><b>Décision</b>Le médecin lit, décide et répond</div>
+            <div class="dossier-line" data-line="1"><b>Motif</b><span>Mal de gorge depuis 3&nbsp;jours</span></div>
+            <div class="dossier-line" data-line="2"><b>Fièvre</b><span>38,5&nbsp;°C la veille au soir</span></div>
+            <div class="dossier-line" data-line="3"><b>Signe d'alerte</b><span>Aucun&nbsp;: avale sa salive</span></div>
+            <div class="dossier-line" data-line="4"><b>Décision</b><span>Le médecin lit, décide et répond</span></div>
             <div class="dossier-note">Exemple fictif</div>
           </div>
         </div>
@@ -87,59 +93,101 @@
       <a class="scroll-cue" href="#comment" aria-label="Découvrir"><span></span></a>
     </section>
 
-    <!-- Chiffres clés -->
-    <section class="stats" data-cms-section="stats">
+    <!-- Chiffres clés : trois indicateurs -->
+    <section class="stats" id="chiffres" data-cms-section="stats">
       <div class="wrap stats-grid">
-        <div class="stat"><strong data-count="133000" data-suffix=" +" data-cms="stats.1">133 000 +</strong><span data-cms="stats.2">médecins référencés en France</span></div>
-        <div class="stat"><strong data-count="100" data-suffix=" %" data-cms="stats.3">100 %</strong><span data-cms="stats.4">des données hébergées dans l'Union européenne</span></div>
-        <div class="stat"><strong data-cms="stats.5">24 h/24</strong><span data-cms="stats.6">pour préparer votre consultation</span></div>
+        <div class="stat">
+          <svg class="glyph trace" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3" pathLength="1"/><path d="M13 17h4M22 17h14M13 24h4M22 24h14M13 31h4M22 31h10" pathLength="1"/></svg>
+          <small class="tag" aria-hidden="true">IND.01 · ANNUAIRE</small>
+          <strong data-count="133000" data-suffix="&nbsp;+" data-cms="stats.1">133&nbsp;000&nbsp;+</strong>
+          <span data-cms="stats.2">fiches de médecins dans l'annuaire public</span>
+        </div>
+        <div class="stat">
+          <svg class="glyph trace" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="1"/><circle class="pointille" cx="24" cy="24" r="12.5"/></svg>
+          <small class="tag" aria-hidden="true">IND.02 · LOCALISATION</small>
+          <strong data-cms="stats.3">UE</strong>
+          <span data-cms="stats.4">base de données et serveur de l'appli dans l'Union européenne</span>
+        </div>
+        <div class="stat">
+          <svg class="glyph trace" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" pathLength="1"/><path d="M24 13v11l7 5" pathLength="1"/><path d="M24 2v4M46 24h-4M24 46v-4M2 24h4" pathLength="1"/></svg>
+          <small class="tag" aria-hidden="true">IND.03 · ACCÈS</small>
+          <strong data-cms="stats.5">24&nbsp;h/24</strong>
+          <span data-cms="stats.6">pour préparer votre consultation</span>
+        </div>
       </div>
     </section>
 
-    <!-- Comment ça marche -->
+    <!-- Comment ça marche : scène épinglée, trois chapitres pilotés par le défilement -->
     <section class="section story" id="comment" data-cms-section="comment">
-      <div class="wrap">
-        <div class="center">
-          <span class="eyebrow" data-cms="comment.1">Comment ça marche</span>
-          <h2 data-cms="comment.2">L'IA prépare. Votre médecin décide.</h2>
-        </div>
-        <div class="story-grid">
-          <div class="story-visual phone" aria-hidden="true">
-            <div class="scene-stage">
-              <div class="scene is-active" data-scene="1">
-                <div class="scene-label">01 · L'échange</div>
-                <div class="mini-chat">
-                  <div class="bubble ai">Depuis quand avez-vous mal ?</div>
-                  <div class="bubble me">Depuis lundi, surtout en avalant.</div>
-                  <div class="bubble ai">Avez-vous pris votre température ?</div>
-                  <div class="bubble me">Oui, 38,5.</div>
-                </div>
-              </div>
-              <div class="scene" data-scene="2">
-                <div class="scene-label">02 · L'analyse</div>
-                <div class="scan"></div>
-                <div class="hyp"><span>Piste 1</span><div class="bar"><i style="width:70%"></i></div><em>70 %</em></div>
-                <div class="hyp"><span>Piste 2</span><div class="bar"><i style="width:25%"></i></div><em>25 %</em></div>
-                <div class="hyp"><span>Piste 3</span><div class="bar"><i style="width:5%"></i></div><em>5 %</em></div>
-                <div class="check">✓ Médicaments vérifiés dans la base officielle</div>
-                <div class="scene-foot">Pistes proposées au médecin, jamais au patient</div>
-              </div>
-              <div class="scene" data-scene="3">
-                <div class="scene-label">03 · La décision</div>
-                <div class="doc-card">
-                  <div class="doc-avatar">DM</div>
-                  <div><b>Dr Martin</b><small>a répondu à votre consultation</small></div>
-                </div>
-                <div class="doc-reply">Bonjour, au vu de votre dossier, je vous propose…</div>
-                <div class="signed">✓ Ordonnance signée par code SMS</div>
-                <div class="scene-foot">Exemple fictif</div>
-              </div>
+      <div class="story-track">
+        <div class="story-pin">
+          <div class="wrap story-inner">
+            <div class="story-head center">
+              <span class="eyebrow" data-cms="comment.1">Comment ça marche</span>
+              <h2 data-cms="comment.2">L'IA prépare. Votre médecin décide.</h2>
             </div>
-          </div>
-          <div class="steps">
-            <div class="card step" data-step="1"><span class="step-num">01</span><h3 data-cms="comment.3">Vous décrivez vos symptômes</h3><p class="muted" data-cms="comment.4">L'assistant vous pose les bonnes questions et repère les signes d'urgence.</p></div>
-            <div class="card step" data-step="2"><span class="step-num">02</span><h3 data-cms="comment.5">Votre médecin reçoit un dossier clair</h3><p class="muted" data-cms="comment.6">Un compte-rendu structuré et des pistes proposées par l'IA : il vérifie et décide.</p></div>
-            <div class="card step" data-step="3"><span class="step-num">03</span><h3 data-cms="comment.7">Vous recevez sa réponse</h3><p class="muted" data-cms="comment.8">Conseils, ordonnance signée ou rendez-vous, rangés dans votre espace.</p></div>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-rail"><i class="gauge-fill"></i><i class="gauge-needle"></i></div>
+              <ol class="gauge-marks">
+                <li><b>01</b><span>L'échange</span></li>
+                <li><b>02</b><span>Le compte-rendu</span></li>
+                <li><b>03</b><span>La décision</span></li>
+              </ol>
+            </div>
+            <div class="chapters">
+              <article class="chapter">
+                <div class="step" data-step="1">
+                  <span class="step-num">01</span>
+                  <h3 data-cms="comment.3">Vous décrivez vos symptômes</h3>
+                  <p class="muted" data-cms="comment.4">L'assistant vous pose les bonnes questions. Il est conçu pour repérer les signes d'urgence.</p>
+                </div>
+                <div class="scene" data-scene="1" data-num="01" aria-hidden="true">
+                  <div class="scene-top"><span class="scene-label">01 · L'échange</span><span class="tag">SYS.01 · ANAMNÈSE</span></div>
+                  <div class="mini-chat">
+                    <div class="bubble ai" data-at="0">Depuis quand avez-vous mal&nbsp;?</div>
+                    <div class="bubble me" data-at=".2">Depuis lundi, surtout en avalant.</div>
+                    <div class="bubble ai" data-at=".45">Avez-vous pris votre température&nbsp;?</div>
+                    <div class="bubble me" data-at=".7">Oui, 38,5.</div>
+                  </div>
+                  <svg class="scene-trace" viewBox="0 0 400 30" aria-hidden="true"><path pathLength="1" d="M0 15h52l7-9 9 18 8-22 9 26 7-13h44l7-7 8 14 7-7h52l7-10 9 21 8-18 8 13 5-6h44l6-8 8 16 7-8h39"/></svg>
+                </div>
+              </article>
+              <article class="chapter">
+                <div class="step" data-step="2">
+                  <span class="step-num">02</span>
+                  <h3 data-cms="comment.5">Votre médecin reçoit un dossier clair</h3>
+                  <p class="muted" data-cms="comment.6">Un compte-rendu structuré, avec les signes d'alerte&nbsp;: il vérifie et décide.</p>
+                </div>
+                <div class="scene" data-scene="2" data-num="02" aria-hidden="true">
+                  <div class="scene-top"><span class="scene-label">02 · Le compte-rendu</span><span class="tag">SYS.02 · SYNTHÈSE</span></div>
+                  <div class="report">
+                    <div class="rep-row" data-at=".06"><span class="rep-ck"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="1"/></svg>✓</span> <span>Motif et histoire résumés</span></div>
+                    <div class="rep-row" data-at=".34"><span class="rep-ck"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="1"/></svg>✓</span> <span>Signes d'alerte recherchés</span></div>
+                    <div class="rep-row" data-at=".62"><span class="rep-ck"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="1"/></svg>✓</span> <span>Antécédents, traitements, allergies</span></div>
+                  </div>
+                  <div class="scene-foot">Exemple fictif</div>
+                  <svg class="scene-trace" viewBox="0 0 400 30" aria-hidden="true"><path pathLength="1" d="M0 15h120l8-6 8 12 8-18 9 22 7-10h230"/></svg>
+                </div>
+              </article>
+              <article class="chapter">
+                <div class="step" data-step="3">
+                  <span class="step-num">03</span>
+                  <h3 data-cms="comment.7">Vous recevez sa réponse</h3>
+                  <p class="muted" data-cms="comment.8">Sa réponse écrite, et un rendez-vous s'il le faut, rangés dans votre espace.</p>
+                </div>
+                <div class="scene" data-scene="3" data-num="03" aria-hidden="true">
+                  <div class="scene-top"><span class="scene-label">03 · La décision</span><span class="tag">SYS.03 · RÉPONSE</span></div>
+                  <div class="doc-card" data-at="0">
+                    <div class="doc-avatar">DM</div>
+                    <div><b>Dr Martin</b><small>a répondu à votre consultation</small></div>
+                  </div>
+                  <div class="doc-reply" data-at=".14" data-frappe>Bonjour, au vu de votre dossier, je vous propose…</div>
+                  <div class="signed" data-at=".72">✓ Réponse écrite du médecin</div>
+                  <div class="scene-foot">Exemple fictif</div>
+                  <svg class="scene-trace" viewBox="0 0 400 30" aria-hidden="true"><path pathLength="1" d="M0 15h300l14 10 26-22"/></svg>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -150,17 +198,23 @@
       <div class="wrap">
         <div class="grid grid-2 audiences">
           <div class="audience patient" data-cms-section="patients">
-            <span class="aud-num" aria-hidden="true">01</span>
-            <span class="eyebrow" data-cms="patients.1">Vous êtes patient ?</span>
+            <div class="aud-top" aria-hidden="true">
+              <span class="tag">ESPACE · PATIENT</span>
+              <svg class="aud-schema trace" viewBox="0 0 160 120"><rect x="18" y="8" width="56" height="104" rx="10" pathLength="1"/><path d="M39 17h14" pathLength="1"/><path d="M28 34h28v13H35l-7 6z" pathLength="1"/><path d="M64 62H38v13h19l7 6z" pathLength="1"/><path d="M30 94h32" pathLength="1"/><path class="tirets" d="M74 60h22"/><rect x="98" y="37" width="48" height="46" rx="5" pathLength="1"/><circle cx="122" cy="60" r="10" pathLength="1"/><path d="M122 50v-5M122 75v-5M112 60h-5M137 60h-5M106 83v6M138 83v6" pathLength="1"/></svg>
+            </div>
+            <span class="eyebrow" data-cms="patients.1">Vous êtes patient&nbsp;?</span>
             <h2 data-cms="patients.2">Préparez votre prochaine consultation</h2>
             <p data-cms="patients.3">Depuis votre téléphone ou votre ordinateur, à toute heure. Vos documents restent dans votre coffre-fort santé.</p>
             <a class="btn btn-primary" href="https://app.mydocfrance.com/app/?espace=patient" data-cms="patients.4">Créer mon espace</a>
           </div>
           <div class="audience doctor" id="medecins" data-cms-section="medecins">
-            <span class="aud-num" aria-hidden="true">02</span>
-            <span class="eyebrow" data-cms="medecins.1">Vous êtes médecin ?</span>
+            <div class="aud-top" aria-hidden="true">
+              <span class="tag">ESPACE · MÉDECIN</span>
+              <svg class="aud-schema trace" viewBox="0 0 160 120"><path d="M22 10h50l16 16v84H22z" pathLength="1"/><path d="M72 10v16h16" pathLength="1"/><path d="M32 44h40M32 57h46M32 70h30" pathLength="1"/><path d="M40 82l8 14H32z" pathLength="1"/><path d="M58 92h20" pathLength="1"/><path class="tirets" d="M88 60h12"/><circle cx="124" cy="60" r="22" pathLength="1"/><path d="M113 60l8 8 15-16" pathLength="1"/></svg>
+            </div>
+            <span class="eyebrow" data-cms="medecins.1">Vous êtes médecin&nbsp;?</span>
             <h2 data-cms="medecins.2">Recevez des patients mieux préparés</h2>
-            <p data-cms="medecins.3">Anamnèse structurée, pistes de l'IA, ordonnances signées par SMS et assistant de consultation au cabinet.</p>
+            <p data-cms="medecins.3">Anamnèse structurée, signes d'alerte et assistant de consultation au cabinet. Signature des ordonnances par code SMS&nbsp;: dans la prochaine version.</p>
             <a class="btn btn-primary" href="medecins.html" data-cms="medecins.4">Découvrir MyDoc Pro</a>
           </div>
         </div>
@@ -174,21 +228,21 @@
         <h2 data-cms="securite.2">Votre santé reste entre de bonnes mains</h2>
         <p class="intro" data-cms="securite.3">Hébergement certifié HDS prévu avant l'ouverture du service au public.</p>
         <div class="grid grid-4">
-          <div class="card"><div class="icon teal" data-cms="securite.4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3 data-cms="securite.5">Union européenne</h3><p class="muted" data-cms="securite.6">Données hébergées et chiffrées dans l'UE.</p></div>
+          <div class="card"><div class="icon teal" data-cms="securite.4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3 data-cms="securite.5">Union européenne</h3><p class="muted" data-cms="securite.6">Données de santé stockées dans l'UE, chiffrées en transit et au repos.</p></div>
           <div class="card"><div class="icon teal" data-cms="securite.7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3 data-cms="securite.8">Accès contrôlé</h3><p class="muted" data-cms="securite.9">Vous et les médecins que vous choisissez.</p></div>
-          <div class="card"><div class="icon teal" data-cms="securite.10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div><h3 data-cms="securite.11">Ordonnances signées</h3><p class="muted" data-cms="securite.12">Confirmées par un code reçu par SMS.</p></div>
+          <div class="card"><div class="icon teal" data-cms="securite.10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg></div><h3 data-cms="securite.11">Médecins vérifiés</h3><p class="muted" data-cms="securite.12">Numéro RPPS contrôlé, identité confirmée avant toute consultation.</p></div>
           <div class="card"><div class="icon teal" data-cms="securite.13"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3 data-cms="securite.14">Aucune revente</h3><p class="muted" data-cms="securite.15">Ni publicité, ni traceur publicitaire.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Entreprises -->
+    <!-- Organisations de santé -->
     <section class="section compact" id="entreprises" data-cms-section="entreprises">
       <div class="wrap band-row">
         <div>
           <span class="eyebrow" data-cms="entreprises.1">Organisations de santé</span>
-          <h2 data-cms="entreprises.2">Mutuelles, centres de santé, employeurs</h2>
-          <p class="intro" data-cms="entreprises.3">Offrez à vos adhérents, patients ou salariés des consultations mieux préparées.</p>
+          <h2 data-cms="entreprises.2">Centres de santé, mutuelles, employeurs</h2>
+          <p class="intro" data-cms="entreprises.3">Des consultations mieux préparées pour vos médecins, vos patients ou vos adhérents. À construire ensemble, après l'hébergement certifié des données de santé.</p>
         </div>
         <a class="btn btn-outline" href="mailto:contact@mydocfrance.com?subject=Partenariat%20MyDoc" data-cms="entreprises.4">Parlons-en</a>
       </div>
@@ -207,17 +261,17 @@
     <div data-cms-custom></div>
 
     <!-- Appel final -->
-    <section class="section final" style="padding-top:0" data-cms-section="cta">
+    <section class="section final" id="essayer" data-cms-section="cta">
       <div class="wrap">
         <div class="cta">
           <svg class="cta-pulse" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h210l14-22 18 46 16-60 16 70 14-34h312"/></svg>
-          <h2 data-cms="cta.1">Prêt à essayer MyDoc ?</h2>
-          <p data-cms="cta.2">Créez votre espace en deux minutes.</p>
+          <h2 data-cms="cta.1">Prêt à essayer MyDoc&nbsp;?</h2>
+          <p data-cms="cta.2">Version de test, gratuite&nbsp;: essayez-la sans vraie donnée de santé.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="https://app.mydocfrance.com/app/?espace=patient" data-cms="cta.3">Je suis patient</a>
             <a class="btn btn-ghost" href="https://app.mydocfrance.com/app/?espace=medecin" data-cms="cta.4">Je suis médecin</a>
           </div>
-          <p class="downloads">Disponible sur <a href="https://app.mydocfrance.com/downloads/mydoc-france.apk">Android</a> · <a href="https://app.mydocfrance.com/app/">iPhone (version web)</a> · <a href="https://app.mydocfrance.com/app/">ordinateur</a></p>
+          <p class="downloads">Version de test&nbsp;: <a href="https://app.mydocfrance.com/downloads/mydoc-france.apk">fichier Android (APK)</a> · <a href="https://app.mydocfrance.com/app/">iPhone (version web)</a> · <a href="https://app.mydocfrance.com/app/">ordinateur</a></p>
         </div>
       </div>
     </section>
@@ -251,7 +305,7 @@
           <h4>Contact</h4>
           <a href="mailto:contact@mydocfrance.com">contact@mydocfrance.com</a>
           <a href="https://www.linkedin.com/company/projet-mydoc/" target="_blank" rel="noopener">LinkedIn</a>
-          <span>Paris · Nice</span>
+          <span>France</span>
         </div>
       </div>
       <div class="copy"><span>© <span data-year>2026</span> MyDoc France. Tous droits réservés.</span><span>Urgence : 15 · 112</span></div>
