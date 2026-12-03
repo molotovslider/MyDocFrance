@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Investir – MyDoc France</title>
-  <meta name="description" content="Investir dans MyDoc France : la plateforme qui prépare les consultations médicales.">
+  <meta name="description" content="MyDoc France, la plateforme qui prépare les consultations médicales : état du projet et besoin de financement.">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
   <meta name="apple-mobile-web-app-title" content="MyDoc">
@@ -25,7 +25,7 @@
       </nav>
     </div>
   </header>
-  <section class="page-head"><div class="wrap"><h1>Investir dans MyDoc</h1><p>Rejoignez-nous pour rendre le temps médical plus efficace et l'accès aux soins plus simple.</p></div></section>
+  <section class="page-head"><div class="wrap"><h1>Investir dans MyDoc</h1><p>MyDoc cherche un soutien financier et un médecin associé pour passer de la version de test au service réel.</p></div></section>
   <main>
     <section class="section">
       <div class="wrap">
@@ -33,20 +33,21 @@
           <div>
             <span class="eyebrow">Le problème</span>
             <h2>Trop peu de temps médical, trop de patients sans réponse</h2>
-            <p>Environ 6 millions de Français n'ont pas de médecin traitant, et les généralistes passent une grande partie de chaque consultation à recueillir des informations que le patient pourrait donner en amont.</p>
+            <p>Plus de 6 millions d'adultes n'ont pas de médecin traitant en France, et les généralistes libéraux déclarent 46 heures de travail par semaine. Une partie de chaque consultation sert à recueillir des informations que le patient pourrait donner en amont.</p>
             <span class="eyebrow" style="margin-top:20px">Notre réponse</span>
-            <p>MyDoc prépare chaque consultation. L'assistant mène l'interrogatoire, puis l'IA propose au médecin des hypothèses diagnostiques classées par probabilité, avec les examens et traitements à envisager. Le médecin vérifie et décide : c'est lui qui pose le diagnostic.</p>
+            <p>MyDoc prépare chaque consultation. L'assistant pose les questions au patient, signale une urgence et rédige un compte-rendu pour le médecin. Dans la version de test, l'IA peut aussi proposer au médecin des hypothèses, des examens et des traitements « à confirmer »&nbsp;; ce réglage peut être coupé, et nous proposons d'ouvrir le service aux premiers vrais patients sans ces suggestions. Le médecin vérifie et décide&nbsp;: c'est lui qui pose le diagnostic.</p>
           </div>
           <div class="card">
-            <span class="pill">Déjà fonctionnel</span>
+            <span class="pill">En ligne, en version de test</span>
             <h3>Ce que fait la plateforme aujourd'hui</h3>
             <ul class="muted">
               <li>Application patient (web et Android) et espace médecin MyDoc Pro</li>
-              <li>Anamnèse guidée par IA (Mistral AI, modèle français) avec détection des signes d'urgence</li>
-              <li>Hypothèses diagnostiques par IA pour le médecin, avec traitements vérifiés dans la base officielle des médicaments</li>
-              <li>Ordonnances et examens signés par code SMS</li>
+              <li>Anamnèse guidée par IA, avec détection des signes d'urgence</li>
+              <li>Dans la version de test&nbsp;: hypothèses, examens et traitements proposés au médecin par l'IA, à confirmer&nbsp;; chaque médicament proposé est recherché dans la base publique des médicaments (ANSM) et comparé aux allergies déclarées</li>
               <li>Agenda, prise de rendez-vous et coffre-fort santé</li>
-              <li>Données hébergées dans l'Union européenne (Google Cloud), chiffrées en transit et au repos ; hébergement certifié HDS prévu avant l'ouverture au public</li>
+              <li>Dans la prochaine version, déjà construite&nbsp;: ordonnances de médicaments et d'examens signées par le médecin avec un code reçu par SMS</li>
+              <li>Données hébergées dans l'Union européenne (Google Cloud), chiffrées en transit et au repos&nbsp;; hébergement certifié HDS prévu avant l'ouverture au public</li>
+              <li>Phase de test&nbsp;: uniquement des données fictives, aucun vrai patient pour l'instant</li>
             </ul>
           </div>
         </div>
@@ -55,13 +56,14 @@
 
     <section class="section alt">
       <div class="wrap">
-        <span class="eyebrow">Modèle économique</span>
+        <span class="eyebrow">Modèle économique envisagé</span>
         <h2>Qui paie ?</h2>
         <div class="grid grid-3">
-          <div class="card"><div class="icon teal">🩺</div><h3>Les médecins</h3><p class="muted">Abonnement mensuel à MyDoc Pro : du temps médical gagné sur chaque consultation.</p></div>
-          <div class="card"><div class="icon teal">🛡️</div><h3>Les organisations</h3><p class="muted">Mutuelles, assureurs, centres de santé et employeurs : licence pour leurs adhérents ou leurs équipes.</p></div>
-          <div class="card"><div class="icon teal">🙋</div><h3>Les patients</h3><p class="muted">Accès gratuit à l'essentiel. Les consultations restent prises en charge selon les règles de l'Assurance Maladie.</p></div>
+          <div class="card"><div class="icon teal">🩺</div><h3>Les médecins</h3><p class="muted">Abonnement mensuel à MyDoc Pro, à prix fixe, sans lien avec les actes. Gratuit pendant la phase de test&nbsp;; le prix reste à fixer.</p></div>
+          <div class="card"><div class="icon teal">🏥</div><h3>Les structures de soins</h3><p class="muted">Dans un second temps&nbsp;: un contrat pour tous les médecins d'une même structure, par exemple une maison de santé.</p></div>
+          <div class="card"><div class="icon teal">🙋</div><h3>Les patients</h3><p class="muted">Dans ce modèle, le patient ne paie rien à MyDoc. Aucune commission n'est prise sur les actes ni sur les ordonnances.</p></div>
         </div>
+        <p class="muted" style="margin-top:20px">Ce modèle est une proposition de travail&nbsp;: il reste à confirmer pendant la phase de test, avec les premiers médecins, un expert-comptable et un avocat.</p>
       </div>
     </section>
 
@@ -69,19 +71,25 @@
       <div class="wrap">
         <div class="grid grid-2" style="align-items:start">
           <div>
-            <span class="eyebrow">Levée de fonds</span>
-            <h2>1 000 000 € pour passer à l'échelle</h2>
-            <p class="muted">Ces fonds financeront la mise en conformité (hébergement certifié HDS, évaluation du statut de dispositif médical), les premiers déploiements auprès de médecins et de partenaires, et le renforcement de l'équipe.</p>
-            <p class="muted">Le dossier investisseur et le prévisionnel financier détaillé sont disponibles sur demande.</p>
-            <a class="btn btn-primary" href="mailto:contact@mydocfrance.com?subject=Investir%20dans%20MyDoc">Recevoir le dossier investisseur</a>
+            <span class="eyebrow">Besoin de financement</span>
+            <h2>Environ 200&nbsp;000&nbsp;€ sur 18&nbsp;mois, en deux temps</h2>
+            <p class="muted">D'abord environ 50&nbsp;000&nbsp;€&nbsp;: aides publiques, prêt d'honneur et apport du fondateur, sans céder de part de la société. Ensuite 150&nbsp;000&nbsp;€ auprès de proches et de business angels, entre le sixième et le neuvième mois, si les preuves sont là&nbsp;: des médecins en bêta, des lettres d'intention et l'avis d'un avocat.</p>
+            <p class="muted">Ces fonds servent à passer du test au service réel&nbsp;: droit et conformité, hébergement certifié HDS, sécurité vérifiée par un tiers, médecin associé, premiers médecins utilisateurs.</p>
+            <p class="muted">Montants estimés, à affiner avec un expert-comptable&nbsp;; la société sera créée avant toute entrée d'argent. Cette page présente un projet et son besoin de financement&nbsp;: elle ne constitue ni une offre de titres ni une sollicitation d'investissement, et la forme de tout investissement sera choisie avec un avocat. Investir dans une jeune entreprise comporte un risque de perte totale ou partielle de la somme investie.</p>
+            <p class="muted">La présentation investisseur et l'étude de concurrence sont disponibles sur demande.</p>
+            <a class="btn btn-primary" href="mailto:contact@mydocfrance.com?subject=Investir%20dans%20MyDoc">Recevoir la présentation</a>
           </div>
           <div class="card">
-            <h3>Utilisation des fonds</h3>
+            <h3>Utilisation des fonds (estimation)</h3>
             <table>
-              <tr><th>Développement produit</th><td>50 %</td></tr>
-              <tr><th>Recrutement</th><td>25 %</td></tr>
-              <tr><th>Marketing et déploiement</th><td>15 %</td></tr>
-              <tr><th>Conformité et certification</th><td>10 %</td></tr>
+              <tr><th>Rémunération modeste du fondateur</th><td>20&nbsp;%</td></tr>
+              <tr><th>Frais du tour et réserve d'imprévus</th><td>20&nbsp;%</td></tr>
+              <tr><th>Droit, règles et conformité</th><td>18&nbsp;%</td></tr>
+              <tr><th>Renfort technique ponctuel</th><td>11&nbsp;%</td></tr>
+              <tr><th>Sécurité et qualité vérifiées par un tiers</th><td>10&nbsp;%</td></tr>
+              <tr><th>Hébergement certifié, IA, serveurs</th><td>9&nbsp;%</td></tr>
+              <tr><th>Médecin associé ou comité médical</th><td>6&nbsp;%</td></tr>
+              <tr><th>Aller chercher les médecins</th><td>6&nbsp;%</td></tr>
             </table>
           </div>
         </div>
@@ -93,10 +101,10 @@
         <span class="eyebrow">Feuille de route</span>
         <h2>Où nous en sommes</h2>
         <div class="grid grid-4">
-          <div class="card"><span class="pill">Fait</span><h3>Produit</h3><p class="muted">Application patient, MyDoc Pro, IA, signature SMS, coffre-fort.</p></div>
-          <div class="card"><span class="pill soon">En cours</span><h3>Conformité</h3><p class="muted">Validation juridique, migration vers un hébergeur certifié HDS, analyse d'impact (AIPD).</p></div>
-          <div class="card"><span class="pill soon">À venir</span><h3>Pilotes</h3><p class="muted">Premiers médecins et premiers partenaires en conditions réelles.</p></div>
-          <div class="card"><span class="pill soon">À venir</span><h3>Diffusion</h3><p class="muted">Google Play, App Store et partenariats avec les organisations de santé.</p></div>
+          <div class="card"><span class="pill">Fait</span><h3>Produit</h3><p class="muted">Application patient, MyDoc Pro, IA et coffre-fort santé, en ligne en version de test.</p></div>
+          <div class="card"><span class="pill soon">En cours</span><h3>Prochaine version</h3><p class="muted">Signature des ordonnances par code SMS et nouvelle file du médecin&nbsp;: version construite, mise en ligne à venir.</p></div>
+          <div class="card"><span class="pill soon">À venir</span><h3>Société et conformité</h3><p class="muted">Création de la société, avis d'un avocat, hébergement certifié HDS et analyse d'impact (AIPD), avant le premier vrai patient.</p></div>
+          <div class="card"><span class="pill soon">À venir</span><h3>Pilotes et diffusion</h3><p class="muted">Bêta fermée avec 5 à 10 médecins sur des cas fictifs, puis Google Play et App Store.</p></div>
         </div>
       </div>
     </section>
